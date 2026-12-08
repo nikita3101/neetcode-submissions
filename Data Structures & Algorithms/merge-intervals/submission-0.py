@@ -1,0 +1,15 @@
+class Solution:
+    def merge(self, intervals: List[List[int]]) -> List[List[int]]:
+        intervals.sort(key = lambda x: x[0]) 
+        i = 1
+        k = 0
+        res =[]
+        res.append(intervals[0])
+        for i in range(len(intervals)):
+            if(res[k][1] >= intervals[i][0]):
+                res[k][0] = min(res[k][0], intervals[i][0])
+                res[k][1] = max(res[k][1], intervals[i][1])
+            else:
+                res.append(intervals[i])
+                k = k + 1
+        return res
